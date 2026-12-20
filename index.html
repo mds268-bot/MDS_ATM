@@ -1,0 +1,1282 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>三商電腦金融 ATM 類設備普查單 (115/08/10 - AI再製版_2)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --mark-bg: #fef08a;
+      --mark-border: #ca8a04;
+      --mark-text: #000000;
+    }
+
+    * {
+      box-sizing: border-box;
+      print-color-adjust: exact !important;
+      -webkit-print-color-adjust: exact !important;
+    }
+
+    body {
+      font-family: "Microsoft JhengHei", "Noto Sans TC", "PingFang TC", "Heiti TC", sans-serif;
+      background-color: #e2e8f0;
+      color: #000000;
+      margin: 0;
+      padding: 0;
+      line-height: 1.45;
+    }
+
+    .a4-sheet {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 18px auto 32px auto;
+      background: #ffffff;
+      padding: 13mm 15mm;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.16);
+      border-radius: 4px;
+    }
+
+    @media (max-width: 820px) {
+      .a4-sheet {
+        width: 100%;
+        min-height: auto;
+        margin: 0 auto 24px auto;
+        padding: 16px 14px;
+        border-radius: 0;
+        box-shadow: none;
+      }
+    }
+
+    .basic-info-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 12px 24px;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+      border: 1.5px solid #0f172a;
+      border-radius: 6px;
+      background-color: #f8fafc;
+      font-size: 14px;
+    }
+
+    .field-row {
+      margin-bottom: 10px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed #e2e8f0;
+    }
+
+    .field-row:last-child { border-bottom: none; }
+
+    .group-label {
+      font-weight: 700;
+      margin-bottom: 4px;
+      display: block;
+      color: #0f172a;
+    }
+
+    .opt-list {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 3px;
+      padding-left: 6px;
+    }
+
+    .opt-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 8px;
+      margin: 0;
+      border-radius: 4px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      user-select: none;
+      font-size: 13.5px;
+      line-height: 1.45;
+      transition: background-color 0.12s ease, border-color 0.12s ease, transform 0.08s ease;
+    }
+
+    .opt-btn:hover { background-color: #f1f5f9; border-color: #cbd5e1; }
+    .opt-btn:active { transform: scale(0.99); }
+    .opt-btn .box { font-size: 14px; line-height: 1; display: inline-block; width: 15px; text-align: center; flex-shrink: 0; }
+
+    .opt-btn.selected {
+      background-color: var(--mark-bg) !important;
+      border-color: var(--mark-border) !important;
+      color: var(--mark-text) !important;
+      font-weight: 700;
+    }
+
+    .opt-btn.text-red { color: #dc2626; }
+    .opt-btn.selected.text-red { color: #991b1b !important; }
+
+    .opt-other-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+
+    .line-input {
+      border: none;
+      border-bottom: 1.5px solid #000000;
+      background: transparent;
+      outline: none;
+      font-size: 14px;
+      padding: 1px 6px;
+      font-family: inherit;
+      color: #000000;
+    }
+    .line-input:focus { background-color: #fefce8; border-bottom-color: #2563eb; }
+
+    .other-input {
+      border: none;
+      border-bottom: 1px solid #334155;
+      background: transparent;
+      outline: none;
+      font-size: 13px;
+      width: 140px;
+      padding: 1px 4px;
+      font-family: inherit;
+      color: #0f172a;
+    }
+    .other-input:disabled { opacity: 0.45; border-bottom-style: dashed; cursor: not-allowed; }
+    .other-input:focus { background-color: #fefce8; border-bottom-color: #2563eb; }
+
+    .remarks-box {
+      border: 2px solid #000000;
+      padding: 10px 12px;
+      margin-top: 14px;
+      margin-bottom: 14px;
+      background-color: #ffffff;
+    }
+
+    .swatch {
+      width: 24px;
+      height: 24px;
+      border-radius: 9999px;
+      border: 2px solid #ffffff;
+      box-shadow: 0 0 0 1px #94a3b8;
+      cursor: pointer;
+    }
+    .swatch.active { transform: scale(1.15); box-shadow: 0 0 0 2px #0f172a; }
+
+    .code-summary-box {
+      border: 2px solid #0f172a;
+      border-radius: 6px;
+      padding: 10px 12px;
+      margin-top: 12px;
+      background-color: #f8fafc;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .code-readout {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      letter-spacing: 0.14em;
+      font-size: 22px;
+      font-weight: 800;
+      color: #0f172a;
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 6px 12px;
+      text-align: center;
+      user-select: all;
+      word-break: break-all;
+    }
+
+    .code-grid-15 { display: grid; grid-template-columns: repeat(15, minmax(0, 1fr)); gap: 3px; margin-top: 8px; }
+    @media (max-width: 680px) { .code-grid-15 { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; } }
+
+    .code-cell { border: 1px solid #cbd5e1; border-radius: 4px; background: #ffffff; text-align: center; overflow: hidden; }
+    .code-cell-head { background: #e2e8f0; color: #334155; font-size: 9.5px; font-weight: 700; line-height: 1.25; padding: 2px 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .code-cell-val { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 14px; font-weight: 800; padding: 3px 0; color: #94a3b8; }
+    .code-cell.filled { border-color: var(--mark-border); background-color: var(--mark-bg) !important; }
+    .code-cell.filled .code-cell-head { background-color: rgba(0, 0, 0, 0.08); color: #0f172a; }
+    .code-cell.filled .code-cell-val { color: #000000; }
+
+    .photo-slots-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    @media (max-width: 680px) { .photo-slots-3 { grid-template-columns: 1fr; } }
+
+    .photo-slot { border: 1.5px dashed #64748b; border-radius: 6px; background-color: #f8fafc; overflow: hidden; display: flex; flex-direction: column; break-inside: avoid; page-break-inside: avoid; }
+    .photo-slot.filled { border-style: solid; border-color: #0f172a; background-color: #ffffff; }
+    .photo-slot-header { background-color: #e2e8f0; color: #0f172a; padding: 5px 8px; font-size: 11.5px; font-weight: 700; display: flex; align-items: center; justify-content: space-between; gap: 4px; }
+    .photo-slot.filled .photo-slot-header { background-color: #dcfce7; color: #166534; }
+    .photo-slot-body { position: relative; height: 155px; display: flex; align-items: center; justify-content: center; background-color: #f8fafc; cursor: pointer; }
+    .photo-slot-body img { width: 100%; height: 100%; object-fit: contain; display: none; background-color: #ffffff; }
+    .photo-slot.filled .photo-slot-body img { display: block; }
+    .photo-slot.filled .photo-slot-placeholder { display: none; }
+
+    .sig-inline-wrap { display: inline-flex; align-items: center; gap: 6px; vertical-align: bottom; }
+    .sig-preview-box { display: inline-flex; align-items: center; justify-content: center; min-width: 110px; height: 42px; border-bottom: 1.5px solid #000000; padding: 0 4px; cursor: pointer; }
+    .sig-preview-box img { max-height: 38px; max-width: 130px; object-fit: contain; display: none; }
+    .sig-preview-box.has-sig img { display: block; }
+    .sig-preview-box.has-sig .sig-placeholder-text { display: none; }
+
+    .sig-canvas-container { border: 2px dashed #64748b; border-radius: 8px; background-color: #ffffff; touch-action: none; overflow: hidden; }
+    .sig-canvas-container canvas { display: block; width: 100%; height: 210px; cursor: crosshair; touch-action: none; }
+
+    .modal-backdrop { position: fixed; inset: 0; background-color: rgba(15, 23, 42, 0.5); display: none; align-items: center; justify-content: center; z-index: 100; padding: 16px; }
+    .modal-backdrop.open { display: flex; }
+
+    @page { size: A4 portrait; margin: 6mm 7mm; }
+
+    @media print {
+      body { background: #ffffff !important; margin: 0 !important; padding: 0 !important; line-height: 1.25 !important; }
+      .no-print { display: none !important; }
+      .a4-sheet { width: 100% !important; min-height: auto !important; margin: 0 !important; padding: 0 !important; box-shadow: none !important; border-radius: 0 !important; }
+      .a4-sheet > div:first-child { margin-bottom: 6px !important; padding-bottom: 4px !important; }
+      .a4-sheet h1 { font-size: 16px !important; }
+      .basic-info-box { padding: 5px 10px !important; margin-bottom: 8px !important; font-size: 11.5px !important; }
+
+      #formFields { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+      .field-row { margin-bottom: 0; padding: 3.5px 4px; border: 1px solid #64748b; font-size: 8.5px; line-height: 1.3; break-inside: avoid; page-break-inside: avoid; }
+      .group-label { font-size: 8.8px; background: #e2e8f0; padding: 2px 3px; margin-bottom: 2px; }
+      .opt-list { gap: 1px; padding-left: 1px; }
+      .opt-btn { padding: 1px 2px; font-size: 8px; line-height: 1.25; gap: 2.5px; }
+      .opt-btn .box { font-size: 8.5px; width: 9.5px; }
+      .opt-btn.selected { background-color: var(--mark-bg) !important; border: 1px solid var(--mark-border) !important; }
+
+      .remarks-box { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 6px 8px !important; margin-top: 6px !important; margin-bottom: 6px !important; border-width: 1.5px !important; }
+      .remarks-box > div:first-child, .remarks-box > div:last-child { grid-column: 1 / -1; margin: 0 !important; font-size: 9.5px !important; }
+
+      .code-summary-box, .photo-section-wrap, .sig-section-wrap { grid-column: 1 / -1; }
+      .line-input, .other-input { background: transparent !important; font-size: 10.5px !important; }
+      .code-summary-box { margin-top: 4px !important; padding: 6px 8px !important; border: 1.5px solid #000000 !important; background-color: #f8fafc !important; }
+      .code-readout { font-size: 16px !important; padding: 3px 6px !important; border: 1px solid #000000 !important; }
+      .code-grid-15 { grid-template-columns: repeat(15, minmax(0, 1fr)) !important; gap: 2px !important; margin-top: 4px !important; }
+      .code-cell-head { font-size: 8px !important; padding: 1.5px 0 !important; }
+      .code-cell-val { font-size: 12px !important; padding: 2px 0 !important; }
+
+      .photo-section-wrap { break-before: page !important; page-break-before: always !important; margin-top: 0 !important; padding-top: 6px !important; border-top: none !important; }
+      .photo-slots-3 { grid-template-columns: 1fr !important; gap: 12px !important; }
+      .photo-slot-header { padding: 4px 8px !important; font-size: 11px !important; }
+      .photo-slot-body { height: 260px !important; }
+
+      .sig-section-wrap { margin-top: 12px !important; padding-top: 8px !important; padding-bottom: 0 !important; font-size: 12px !important; }
+      .sig-preview-box { height: 36px !important; }
+      .sig-preview-box img { max-height: 34px !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 頂部工具列 -->
+  <header class="no-print sticky top-0 z-50 bg-slate-900 text-white shadow-md">
+    <div class="max-w-[900px] mx-auto px-3 py-2.5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 flex-wrap">
+          <span class="text-sm font-bold tracking-wide text-amber-300">ATM 普查單 (AI再製版_2)</span>
+          <span id="modeBadge" class="hidden px-2 py-0.5 rounded text-[11px] font-bold bg-indigo-500 text-white">主管審核／修正模式</span>
+          <div class="flex items-center gap-2 bg-slate-800 px-2.5 py-1 rounded-full">
+            <span class="text-xs text-slate-300">標示底色：</span>
+            <button type="button" class="swatch active" style="background:#fef08a" data-bg="#fef08a" data-border="#ca8a04"></button>
+            <button type="button" class="swatch" style="background:#bbf7d0" data-bg="#bbf7d0" data-border="#16a34a"></button>
+            <button type="button" class="swatch" style="background:#bae6fd" data-bg="#bae6fd" data-border="#0284c7"></button>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 flex-wrap">
+          <button type="button" id="btnReset" class="px-3 py-1.5 rounded-md text-xs font-semibold bg-slate-700 hover:bg-slate-600 text-slate-100 cursor-pointer">清除重填</button>
+          <button type="button" id="btnSendMail" class="px-3.5 py-1.5 rounded-md text-xs font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-950 shadow cursor-pointer flex items-center gap-1.5">
+            <span id="btnSendMailText">產生初版 PDF 並送審</span>
+          </button>
+          <button type="button" id="btnExportPdf" class="px-3.5 py-1.5 rounded-md text-xs font-bold bg-amber-400 hover:bg-amber-300 text-slate-950 shadow cursor-pointer">本機列印 / 存 PDF</button>
+        </div>
+      </div>
+      <p id="headerHint" class="text-[11px] text-slate-300 mt-1.5">
+        ※ 流程：填入 CRM 機號與原廠序號 → 點選 15 項欄位 → 上傳 3 張照片 → 工程師簽名並送審（主管會收到附帶審核連結的信件）。
+      </p>
+    </div>
+  </header>
+
+  <!-- 主管審核提示橫幅 -->
+  <div id="supervisorBanner" class="hidden no-print max-w-[900px] mx-auto mt-3 px-3">
+    <div class="bg-indigo-50 border-2 border-indigo-400 text-indigo-950 rounded-lg px-4 py-2.5 text-sm">
+      <strong>主管審核模式：</strong>已自動載入工程師填報資料（單號：<span id="bannerRecordId" class="font-mono font-bold"></span>）。你可以直接修改任何錯誤選項，最後在下方<strong>單位主管區簽名</strong>並按 <strong>「核准並產生最終 PDF」</strong>。
+    </div>
+  </div>
+
+  <!-- A4 表單主體 -->
+  <main class="a4-sheet">
+    <div class="relative flex items-center justify-center mb-4 pb-2 border-b-2 border-black">
+      <h1 class="text-xl sm:text-2xl font-extrabold tracking-wide text-center">
+        三商電腦金融 <span class="bg-gray-300 px-2 py-0.5 border border-gray-500">ATM</span> 類設備普查單
+      </h1>
+      <span class="absolute right-0 top-1 text-red-600 font-extrabold text-sm sm:text-base tracking-wider">115/08/10</span>
+    </div>
+
+    <div class="basic-info-box">
+      <label class="inline-flex items-baseline gap-1 font-bold flex-1 min-w-[210px]">
+        <span><span class="text-red-600">*</span>CRM 機號：</span>
+        <input type="text" id="crmId" class="line-input flex-1 font-normal" placeholder="請輸入 CRM 機號" />
+      </label>
+      <label class="inline-flex items-baseline gap-1 font-bold flex-1 min-w-[210px]">
+        <span><span class="text-red-600">*</span>原廠序號：</span>
+        <input type="text" id="origSerial" class="line-input flex-1 font-normal" placeholder="請輸入原廠序號" />
+      </label>
+    </div>
+
+    <section id="formFields">
+      <div class="field-row" data-group="license" data-mode="single">
+        <span class="group-label">License 貼紙：</span>
+        <div class="opt-list">
+          <span class="opt-btn" data-val="WIN10 IOT 2016 LTSB"><span class="box">□</span>WIN10 IOT 2016 LTSB</span>
+          <span class="opt-btn" data-val="WIN10 IOT 2019 LTSC"><span class="box">□</span>WIN10 IOT 2019 LTSC</span>
+          <span class="opt-btn" data-val="WIN10 IOT 2021 LTSC"><span class="box">□</span>WIN10 IOT 2021 LTSC</span>
+          <span class="opt-btn" data-val="WIN11 IOT 2024 LTSC"><span class="box">□</span>WIN11 IOT 2024 LTSC</span>
+        </div>
+      </div>
+
+      <div class="field-row" data-group="arch" data-mode="single">
+        <span class="group-label underline">1. 架構組合二: CDM/ADM/SATM</span>
+        <div class="opt-list">
+          <span class="opt-btn" data-val="9. BIH(GL/BH1)"><span class="box">□</span>9. BIH(GL/BH1)</span>
+          <span class="opt-btn" data-val="A. BH2/HCM/UR"><span class="box">□</span>A. BH2/HCM/UR</span>
+          <span class="opt-btn" data-val="B. (BH2/UR)+DPH"><span class="box">□</span>B. (BH2/UR)+DPH</span>
+        </div>
+      </div>
+
+      <div class="field-row" data-group="openType" data-mode="single">
+        <span class="group-label">2. 開啟型式：</span>
+        <div class="opt-list">
+          <span class="opt-btn" data-val="1. TTW(穿牆型)"><span class="box">□</span>1. TTW(穿牆型)</span>
+          <span class="opt-btn" data-val="2. Lobby Front(大廳前開)"><span class="box">□</span>2. Lobby Front(大廳前開)</span>
+          <span class="opt-btn" data-val="3. Lobby Rear(大廳後開)"><span class="box">□</span>3. Lobby Rear(大廳後開)</span>
+        </div>
+      </div>
+
+      <div class="field-row" data-group="screen" data-mode="single">
+        <span class="group-label">3. 螢幕：</span>
+        <div class="opt-list">
+          <span class="opt-btn" data-val="6. 15”TFT"><span class="box">□</span>6. 15”TFT</span>
+          <span class="opt-btn" data-val="7. 15”TFT+Touch Screen"><span class="box">□</span>7. 15”TFT+Touch Screen</span>
+          <span class="opt-btn" data-val="8. 15”TFT+Touch Screen+燈箱螢幕"><span class="box">□</span>8. 15”TFT+Touch Screen+燈箱螢幕</span>
+          <span class="opt-btn" data-val="9. 19”TFT+Touch Screen"><span class="box">□</span>9. 19”TFT+Touch Screen</span>
+          <span class="opt-btn" data-val="A. 15”TFT+Touch Screen+第二螢幕"><span class="box">□</span>A. 15”TFT+Touch Screen+第二螢幕</span>
+          <span class="opt-btn" data-val="B. 19”TFT+Touch Screen+第二螢幕"><span class="box">□</span>B. 19”TFT+Touch Screen+第二螢幕</span>
+        </div>
+      </div>
+
+      <div class="field-row" data-group="printer" data-mode="single">
+        <span class="group-label">4. 列表機：</span>
+        <div class="opt-list">
+          <span class="opt-btn" data-val="1. Thermal(R)+Thermal(J)"><span class="box">□</span>1. Thermal(R)+Thermal(J)</span>
+          <span class="opt-btn" data-val="2. Thermal(R)+DOT(J)"><span class="box">□</span>2. Thermal(R)+DOT(J)</span>
+          <span class="opt-btn" data-val="4. Thermal(R)"><span class="box">□</span>4. Thermal(R)</span>
+        </div>
+      </div>
+
+      <div class="field-row" data-group="cardReader" data-mode="single">
+        <span class="group-label">5. 讀卡機：</span>
+        <div class="opt-list">
+          <span class="opt-btn" data-val="8. OMRON V2XU-11JLH-C54(或 H54)"><span class="box">□</span>8. OMRON V2XU-11JLH-C54(或 H54)</span>
+          <span class="opt-btn" data-val="A. V2CU-1JA-H84(SR7500)"><span class="box">□</span>A. V2CU-1JA-H84(SR7500)</span>
+          <span class="opt-btn" data-val="B. SANKYO ICT3Q8-3A2180(Hi-Co)"><span class="box">□</span>B. SANKYO ICT3Q8-3A2180(Hi-Co)</span>
+          <span class="opt-btn" data-val="C. Hitachi TS-EC2G-U23210H(Hi-Co)"><span class="box">□</span>C. Hitachi TS-EC2G-U23210H(Hi-Co)</span>
+        </div>
+      </div>
+
+      <div class="field-row" data-group="dvr" data-mode="single">
+        <span class="group-label">6. 錄影機：</span>
+        <div class="opt-list">
+          <span class="opt-btn" data-val="0. 無"><span class="box">□</span>0. 無</span>
+          <span class="opt-btn" data-val="1. VCR"><span class="box">□</span>1. VCR</span>
+          <span class="opt-btn" data-val="2. DVR"><span class="box">□</span>2. DVR</span>
+          <span class="opt-btn text-red" data-val="3. 單純鏡頭"><span class="box">□</span>3. 單純鏡頭</span>
+          <span class="opt-btn text-red" data-val="4. AI DVR"><span class="box">□</span>4. AI DVR</span>
+          <span class="opt-btn text-red" data-val="5. AI BOX"><span class="box">□</span>5. AI BOX</span>
+          <span class="opt-btn text-red" data-val="6. AIAD(Hitachi 原廠)"><span class="box">□</span>6. AIAD(Hitachi 原廠)</span>
+          <div class="opt-other-row">
+            <span class="opt-btn" data-val="Z. 其他" data-other="true"><span class="box">□</span>Z. 其他</span>
+            <input type="text" class="other-input" placeholder="請註明" disabled />
+          </div>
+        </div>
+      </div>
+
+      <div class="field-row" data-group="nfc" data-mode="single">
+        <span class="group-label">7. NFC：</span>
+        <div class="opt-list">
+          <span class="opt-btn" data-val="0. 無"><span class="box">□</span>0. 無</span>
+          <span class="opt-btn" data-val="1. UNO 8700(台新)"><span class="box">□</span>1. UNO 8700(台新)</span>
+          <span class="opt-btn" data-val="2. QP3000S(國泰)"><span class="box">□</span>2. QP3000S(國泰)</span>
+          <span class="opt-btn" data-val="3. VEGA-3000-A(中信)"><span class="box">□</span>3. VEGA-3000-A(中信)</span>
+          <span class="opt-btn" data-val="4. iUC160B"><span class="box">□</span>4. iUC160B</span>
+          <span class="opt-btn" data-val="5. KIOSK V"><span class="box">□</span>5. KIOSK V</span>
+        </div>
+      </div>
+
+      <div class="field-row" data-group="mb" data-mode="single">
+        <span class="group-label">8. 主機板：</span>
+        <div class="opt-list">
+          <span class="opt-btn" data-val="M. AIMB562-KIOSK(二代單顯)"><span class="box">□</span>M. AIMB562-KIOSK(二代單顯)</span>
+          <span class="opt-btn" data-val="N. Caraway(SR7500-12 年版)"><span class="box">□</span>N. Caraway(SR7500-12 年版)</span>
+          <span class="opt-btn" data-val="O. AIMB501"><span class="box">□</span>O. AIMB501</span>
+          <span class="opt-btn" data-val="P. ANISE(VSATM)"><span class="box">□</span>P. ANISE(VSATM)</span>
+          <span class="opt-btn" data-val="Q. H110I-CM-AA(MINT)"><span class="box">□</span>Q. H110I-CM-AA(MINT)</span>
+          <span class="opt-btn" data-val="R. H310I-CM-AA(MINT 2)"><span class="box">□</span>R. H310I-CM-AA(MINT 2)</span>
+          <span class="opt-btn" data-val="S. ASUS DURGA-Ⅱ"><span class="box">□</span>S. ASUS DURGA-Ⅱ</span>
+          <div class="opt-other-row">
+            <span class="opt-btn" data-val="Z. 其他" data-other="true"><span class="box">□</span>Z. 其他</span>
+            <input type="text" class="other-input" placeholder="請註明" disabled />
+          </div>
+        </div>
+      </div>
+
+      <div class="field-row" data-group="dph" data-mode="single">
+        <span class="group-label">9. DPH：</span>
+        <div class="opt-list">
+          <span class="opt-btn" data-val="0. 無"><span class="box">□</span>0. 無</span>
+          <span class="opt-btn" data-val="5. Hitachi BH188AH"><span class="box">□</span>5. Hitachi BH188AH</span>
+          <span class="opt-btn" data-val="6. Hitachi BH188ZH(SR7500)"><span class="box">□</span>6. Hitachi BH188ZH(SR7500)</span>
+          <span class="opt-btn" data-val="7. S4880 NM1-005"><span class="box">□</span>7. S4880 NM1-005</span>
+          <span class="opt-btn" data-val="8. Hitachi S4882(SR9501)"><span class="box">□</span>8. Hitachi S4882(SR9501)</span>
+          <div class="opt-other-row">
+            <span class="opt-btn" data-val="Z. 其他" data-other="true"><span class="box">□</span>Z. 其他</span>
+            <input type="text" class="other-input" placeholder="請註明" disabled />
+          </div>
+        </div>
+      </div>
+
+      <div class="field-row" data-group="fingerVein" data-mode="single">
+        <span class="group-label">10. 指靜脈：</span>
+        <div class="opt-list">
+          <span class="opt-btn" data-val="0. 無"><span class="box">□</span>0. 無</span>
+          <span class="opt-btn" data-val="1. 有"><span class="box">□</span>1. 有</span>
+        </div>
+      </div>
+
+      <div class="field-row" data-group="qrCode" data-mode="single">
+        <span class="group-label">11. QR CODE：</span>
+        <div class="opt-list">
+          <span class="opt-btn" data-val="0. 無"><span class="box">□</span>0. 無</span>
+          <span class="opt-btn" data-val="1. FX8700(國泰 SR)"><span class="box">□</span>1. FX8700(國泰 SR)</span>
+          <span class="opt-btn" data-val="2. M770"><span class="box">□</span>2. M770</span>
+          <span class="opt-btn" data-val="3. FS5002J(台新 CZ)"><span class="box">□</span>3. FS5002J(台新 CZ)</span>
+          <span class="opt-btn" data-val="4. FS5108K(台新 VS)"><span class="box">□</span>4. FS5108K(台新 VS)</span>
+        </div>
+      </div>
+
+      <div class="field-row" data-group="bid" data-mode="single">
+        <span class="group-label">12. BID：</span>
+        <div class="opt-list">
+          <span class="opt-btn" data-val="0. 無"><span class="box">□</span>0. 無</span>
+          <span class="opt-btn" data-val="5. K-BID3"><span class="box">□</span>5. K-BID3</span>
+          <span class="opt-btn" data-val="6. ZERO-BV"><span class="box">□</span>6. ZERO-BV</span>
+          <span class="opt-btn" data-val="7. ZXR-BV"><span class="box">□</span>7. ZXR-BV</span>
+          <div class="opt-other-row">
+            <span class="opt-btn" data-val="Z. 其他" data-other="true"><span class="box">□</span>Z. 其他</span>
+            <input type="text" class="other-input" placeholder="請填寫" disabled />
+          </div>
+        </div>
+      </div>
+
+      <div class="field-row" data-group="sr7500" data-mode="single">
+        <span class="group-label">13. SR7500：</span>
+        <div class="opt-list">
+          <span class="opt-btn" data-val="0. 非 SR7500 機型"><span class="box">□</span>0. 非 SR7500 機型</span>
+          <span class="opt-btn" data-val="6. 17 年版"><span class="box">□</span>6. 17 年版</span>
+          <span class="opt-btn" data-val="7. 21 年版"><span class="box">□</span>7. 21 年版</span>
+        </div>
+      </div>
+
+      <div class="field-row" data-group="epp" data-mode="single">
+        <span class="group-label">14. EPP：</span>
+        <div class="opt-list">
+          <span class="opt-btn" data-val="0. 無需分類"><span class="box">□</span>0. 無需分類</span>
+          <span class="opt-btn" data-val="3. ZT598(USB)"><span class="box">□</span>3. ZT598(USB)</span>
+          <span class="opt-btn" data-val="4. E6070(USB)"><span class="box">□</span>4. E6070(USB)</span>
+          <span class="opt-btn" data-val="5. ZT598(H708-D50)"><span class="box">□</span>5. ZT598(H708-D50)</span>
+          <span class="opt-btn" data-val="6. ZT598(H70N-D60/H708-D60)"><span class="box">□</span>6. ZT598(H70N-D60/H708-D60)</span>
+        </div>
+      </div>
+
+      <div class="field-row" data-group="security" data-mode="single">
+        <span class="group-label">15. 安全機制：</span>
+        <div class="opt-list">
+          <span class="opt-btn" data-val="0. 無"><span class="box">□</span>0. 無</span>
+          <span class="opt-btn" data-val="1. AP Pairing"><span class="box">□</span>1. AP Pairing</span>
+          <span class="opt-btn" data-val="2. WDD"><span class="box">□</span>2. WDD</span>
+        </div>
+      </div>
+
+      <div class="remarks-box">
+        <div class="font-bold text-[14px] mb-2">備註事項：</div>
+
+        <div class="field-row" data-group="comm" data-mode="multi">
+          <span class="group-label">通訊：</span>
+          <div class="opt-list">
+            <span class="opt-btn" data-val="TCP/IP"><span class="box">□</span>TCP/IP</span>
+            <span class="opt-btn" data-val="創泰卡-PCIe"><span class="box">□</span>創泰卡-PCIe</span>
+            <div class="opt-other-row">
+              <span class="opt-btn" data-val="其他" data-other="true"><span class="box">□</span>其他</span>
+              <input type="text" class="other-input" placeholder="請註明" disabled />
+            </div>
+          </div>
+        </div>
+
+        <div class="field-row" data-group="rp" data-mode="multi">
+          <span class="group-label">R/P：</span>
+          <div class="opt-list">
+            <span class="opt-btn" data-val="Fujitsu"><span class="box">□</span>Fujitsu</span>
+            <span class="opt-btn" data-val="CUSTOM TG2480H"><span class="box">□</span>CUSTOM TG2480H</span>
+            <span class="opt-btn" data-val="NASH 2"><span class="box">□</span>NASH 2</span>
+          </div>
+        </div>
+
+        <div class="field-row" data-group="otherNote" data-mode="multi">
+          <span class="group-label">其他：</span>
+          <div class="opt-list">
+            <span class="opt-btn" data-val="人臉辨識"><span class="box">□</span>人臉辨識</span>
+            <span class="opt-btn" data-val="視障語音"><span class="box">□</span>視障語音</span>
+            <span class="opt-btn" data-val="自動精算"><span class="box">□</span>自動精算</span>
+            <span class="opt-btn" data-val="入金機"><span class="box">□</span>入金機</span>
+            <span class="opt-btn" data-val="近接感應器"><span class="box">□</span>近接感應器</span>
+            <span class="opt-btn" data-val="特殊幣種"><span class="box">□</span>特殊幣種</span>
+            <span class="opt-btn" data-val="AI 防詐"><span class="box">□</span>AI 防詐</span>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-baseline gap-1.5 mt-2">
+          <span class="font-bold">補充說明：</span>
+          <input type="text" id="otherRemarks" class="line-input flex-1 min-w-[200px]" placeholder="供現場註記特殊說明（選填）" />
+        </div>
+      </div>
+
+      <!-- 15 項代碼總覽 -->
+      <div id="codeSummaryBox" class="code-summary-box">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="text-sm font-extrabold text-slate-900">系統輸入結果（15 項代碼）</span>
+            <span id="codeProgressBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800 border border-amber-300">已完成 0 / 15 項</span>
+          </div>
+          <div class="no-print flex items-center gap-1.5 flex-wrap">
+            <button type="button" id="btnToggleFormat" class="px-2.5 py-1 rounded text-xs font-semibold bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 cursor-pointer">格式：連續 15 碼</button>
+            <button type="button" id="btnCopyCode" class="px-3 py-1 rounded text-xs font-bold bg-slate-900 hover:bg-slate-700 text-white cursor-pointer"><span id="copyBtnText">複製代碼</span></button>
+          </div>
+        </div>
+        <div id="codeReadout" class="code-readout">_______________</div>
+        <div id="codeGrid15" class="code-grid-15"></div>
+      </div>
+
+      <!-- 必拍照片（共 3 張，列印時移至第 2 頁） -->
+      <section class="photo-section-wrap mt-3 pt-3 border-t-2 border-dashed border-slate-400">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="text-sm font-extrabold text-slate-900">必拍照片（共 3 張）</span>
+            <span id="photoProgressBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800 border border-amber-300">已上傳 0 / 3 張</span>
+          </div>
+          <span class="no-print text-xs text-slate-500">點擊圖框即可選擇從手機相簿選取或拍照</span>
+        </div>
+
+        <div class="photo-slots-3">
+          <div class="photo-slot" data-slot="win">
+            <div class="photo-slot-header">
+              <span>1. WIN授權貼紙+Pairing貼紙</span>
+              <span class="slot-status text-[11px]">待上傳</span>
+            </div>
+            <label class="photo-slot-body">
+              <img alt="WIN授權貼紙+Pairing貼紙" />
+              <div class="photo-slot-placeholder no-print text-center p-3 text-slate-500">
+                <div class="text-xs font-semibold">相簿選取 / 拍照</div>
+              </div>
+              <input type="file" accept="image/*" class="hidden slot-file-input" />
+            </label>
+            <div class="no-print flex items-center justify-between px-2 py-1 bg-white border-t border-slate-200 text-[11px]">
+              <button type="button" class="slot-retake-btn text-blue-600 font-semibold cursor-pointer">相簿 / 拍照</button>
+              <button type="button" class="slot-clear-btn text-red-600 font-semibold cursor-pointer hidden">清除</button>
+            </div>
+          </div>
+
+          <div class="photo-slot" data-slot="pc">
+            <div class="photo-slot-header">
+              <span>2. PC種類</span>
+              <span class="slot-status text-[11px]">待上傳</span>
+            </div>
+            <label class="photo-slot-body">
+              <img alt="PC種類" />
+              <div class="photo-slot-placeholder no-print text-center p-3 text-slate-500">
+                <div class="text-xs font-semibold">相簿選取 / 拍照</div>
+              </div>
+              <input type="file" accept="image/*" class="hidden slot-file-input" />
+            </label>
+            <div class="no-print flex items-center justify-between px-2 py-1 bg-white border-t border-slate-200 text-[11px]">
+              <button type="button" class="slot-retake-btn text-blue-600 font-semibold cursor-pointer">相簿 / 拍照</button>
+              <button type="button" class="slot-clear-btn text-red-600 font-semibold cursor-pointer hidden">清除</button>
+            </div>
+          </div>
+
+          <div class="photo-slot" data-slot="epp">
+            <div class="photo-slot-header">
+              <span>3. EPP序號</span>
+              <span class="slot-status text-[11px]">待上傳</span>
+            </div>
+            <label class="photo-slot-body">
+              <img alt="EPP序號" />
+              <div class="photo-slot-placeholder no-print text-center p-3 text-slate-500">
+                <div class="text-xs font-semibold">相簿選取 / 拍照</div>
+              </div>
+              <input type="file" accept="image/*" class="hidden slot-file-input" />
+            </label>
+            <div class="no-print flex items-center justify-between px-2 py-1 bg-white border-t border-slate-200 text-[11px]">
+              <button type="button" class="slot-retake-btn text-blue-600 font-semibold cursor-pointer">相簿 / 拍照</button>
+              <button type="button" class="slot-clear-btn text-red-600 font-semibold cursor-pointer hidden">清除</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 最底部：單位主管與工程師雙簽名區 -->
+      <div class="sig-section-wrap mt-4 pt-4 border-t-2 border-black flex flex-wrap items-end justify-between gap-4 pb-2 text-[14.5px] font-bold" style="break-inside: avoid; page-break-inside: avoid;">
+        <div class="inline-flex items-end gap-2 flex-wrap">
+          <span>單位主管：</span>
+          <input type="text" id="supervisor" class="line-input w-24 sm:w-28 font-normal" placeholder="主管姓名" />
+          <div class="sig-inline-wrap">
+            <div id="supSigPreviewBox" class="sig-preview-box" title="主管點此簽名">
+              <img id="supSigPreviewImg" alt="主管簽名" />
+              <span class="sig-placeholder-text no-print text-[11px] font-normal text-indigo-500">（主管簽名）</span>
+            </div>
+            <button type="button" id="btnOpenSupSig" class="no-print px-2 py-1 rounded text-[11px] font-semibold bg-indigo-600 hover:bg-indigo-700 text-white cursor-pointer">主管簽名</button>
+          </div>
+        </div>
+
+        <div class="inline-flex items-end gap-2 flex-wrap">
+          <span>工程師：</span>
+          <input type="text" id="engineer" class="line-input w-24 sm:w-28 font-normal" placeholder="姓名" />
+          <div class="sig-inline-wrap">
+            <div id="sigPreviewBox" class="sig-preview-box" title="點擊開啟簽名板">
+              <img id="sigPreviewImg" alt="工程師簽名" />
+              <span class="sig-placeholder-text no-print text-[11px] font-normal text-slate-400">（點此簽名）</span>
+            </div>
+            <button type="button" id="btnOpenSig" class="no-print px-2 py-1 rounded text-[11px] font-semibold bg-blue-600 hover:bg-blue-700 text-white cursor-pointer">簽名</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 電子簽名視窗（工程師 / 主管共用） -->
+  <div id="signatureModal" class="modal-backdrop no-print" role="dialog" aria-modal="true">
+    <div class="bg-white rounded-xl shadow-2xl max-w-md w-full p-5">
+      <h3 id="sigModalTitle" class="text-base font-extrabold text-slate-900 mb-1">電子簽名</h3>
+      <p id="sigModalDesc" class="text-xs text-slate-500 mb-3">請在下方空白區域用手指或滑鼠簽名。</p>
+      <div class="sig-canvas-container mb-3">
+        <canvas id="signatureCanvas"></canvas>
+      </div>
+      <div class="flex items-center justify-between gap-2">
+        <button type="button" id="btnSigClear" class="px-3 py-1.5 rounded-md text-xs font-semibold bg-slate-200 hover:bg-slate-300 text-slate-800 cursor-pointer">清除重簽</button>
+        <div class="flex items-center gap-2">
+          <button type="button" id="btnSigCancel" class="px-3 py-1.5 rounded-md text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 cursor-pointer">取消</button>
+          <button type="button" id="btnSigConfirm" class="px-4 py-1.5 rounded-md text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white cursor-pointer">確認簽名並寄出</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 提示視窗 -->
+  <div id="alertModal" class="modal-backdrop no-print" role="dialog" aria-modal="true">
+    <div class="bg-white rounded-xl shadow-2xl max-w-sm w-full p-5">
+      <h3 id="alertModalTitle" class="text-base font-extrabold text-red-600 mb-2">提示</h3>
+      <div id="alertModalBody" class="text-sm text-slate-700 space-y-2 mb-4 max-h-60 overflow-y-auto"></div>
+      <div class="flex justify-end">
+        <button type="button" id="alertModalClose" class="px-4 py-1.5 rounded-md text-xs font-bold bg-slate-900 hover:bg-slate-700 text-white cursor-pointer">我知道了</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 清除確認視窗 -->
+  <div id="confirmModal" class="modal-backdrop no-print" role="dialog" aria-modal="true">
+    <div class="bg-white rounded-lg shadow-xl max-w-sm w-full p-5">
+      <h3 class="text-base font-bold text-slate-900 mb-2">確定要清除所有內容嗎？</h3>
+      <p class="text-sm text-slate-600 mb-4">將會重設所有選項、文字輸入框、簽名與上傳的照片。</p>
+      <div class="flex justify-end gap-2">
+        <button type="button" id="modalCancel" class="px-3 py-1.5 rounded-md text-xs font-semibold bg-slate-200 text-slate-800 cursor-pointer">取消</button>
+        <button type="button" id="modalConfirm" class="px-3 py-1.5 rounded-md text-xs font-bold bg-red-600 text-white cursor-pointer">確定清除</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const DEFAULT_TARGET_EMAIL = 'mds268@gmail.com';
+      const GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxZaM9TzAHMAqvHh0-Qhlra2gdWkyCEOUzhcoIANURx7YlCXYeN1wVdwmR7oGS7w7n2cw/exec';
+
+      const urlParams = new URLSearchParams(window.location.search);
+      const reviewRecordId = urlParams.get('id') || '';
+      let isSupervisorMode = !!reviewRecordId;
+      let activeSigTarget = 'engineer'; // 'engineer' | 'supervisor'
+
+      const root = document.documentElement;
+      const defaultTitle = document.title;
+
+      // 標示配色
+      document.querySelectorAll('.swatch').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.swatch').forEach((s) => s.classList.remove('active'));
+          btn.classList.add('active');
+          root.style.setProperty('--mark-bg', btn.dataset.bg);
+          root.style.setProperty('--mark-border', btn.dataset.border);
+        });
+      });
+
+      function syncOtherInput(btn) {
+        if (btn.dataset.other === 'true') {
+          const input = btn.parentElement.querySelector('.other-input');
+          if (input) {
+            const isSelected = btn.classList.contains('selected');
+            input.disabled = !isSelected;
+            if (!isSelected) input.value = '';
+          }
+        }
+      }
+
+      function setOptionState(btn, selected) {
+        const box = btn.querySelector('.box');
+        if (selected) {
+          btn.classList.add('selected');
+          if (box) box.textContent = '☑';
+        } else {
+          btn.classList.remove('selected');
+          if (box) box.textContent = '□';
+        }
+        syncOtherInput(btn);
+      }
+
+      document.querySelectorAll('.opt-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const groupEl = btn.closest('[data-group]');
+          if (!groupEl) return;
+          const mode = groupEl.dataset.mode || 'single';
+          const isSelected = btn.classList.contains('selected');
+          if (mode === 'single') {
+            groupEl.querySelectorAll('.opt-btn').forEach((o) => { if (o !== btn) setOptionState(o, false); });
+            setOptionState(btn, !isSelected);
+          } else {
+            setOptionState(btn, !isSelected);
+          }
+          updateCodeSummary();
+        });
+      });
+
+      const codeFields = [
+        { key: 'arch', label: '1.架構' },
+        { key: 'openType', label: '2.開啟' },
+        { key: 'screen', label: '3.螢幕' },
+        { key: 'printer', label: '4.列表' },
+        { key: 'cardReader', label: '5.讀卡' },
+        { key: 'dvr', label: '6.錄影' },
+        { key: 'nfc', label: '7.NFC' },
+        { key: 'mb', label: '8.主機板' },
+        { key: 'dph', label: '9.DPH' },
+        { key: 'fingerVein', label: '10.指靜脈' },
+        { key: 'qrCode', label: '11.QR' },
+        { key: 'bid', label: '12.BID' },
+        { key: 'sr7500', label: '13.SR' },
+        { key: 'epp', label: '14.EPP' },
+        { key: 'security', label: '15.安全' }
+      ];
+
+      const allGroupKeys = ['license', ...codeFields.map((f) => f.key), 'comm', 'rp', 'otherNote'];
+      const formatModes = [
+        { id: 'continuous', label: '格式：連續 15 碼', sep: '' },
+        { id: 'dash', label: '格式：- 分隔', sep: '-' },
+        { id: 'space', label: '格式：空白分隔', sep: ' ' }
+      ];
+      let currentFormatIdx = 0;
+
+      const codeReadout = document.getElementById('codeReadout');
+      const codeGrid15 = document.getElementById('codeGrid15');
+      const codeProgressBadge = document.getElementById('codeProgressBadge');
+      const btnToggleFormat = document.getElementById('btnToggleFormat');
+      const btnCopyCode = document.getElementById('btnCopyCode');
+      const copyBtnText = document.getElementById('copyBtnText');
+      const crmIdInput = document.getElementById('crmId');
+      const origSerialInput = document.getElementById('origSerial');
+
+      let engineerSignatureDataUrl = null;
+      let supervisorSignatureDataUrl = null;
+      let isSendingMail = false;
+
+      function getSelectedCode(groupKey) {
+        const groupEl = document.querySelector(`[data-group="${groupKey}"]`);
+        if (!groupEl) return '';
+        const selectedBtn = groupEl.querySelector('.opt-btn.selected');
+        if (!selectedBtn) return '';
+        const val = (selectedBtn.dataset.val || '').trim();
+        return val ? val.charAt(0).toUpperCase() : '';
+      }
+
+      function getSelectedDetailText(groupKey) {
+        const groupEl = document.querySelector(`[data-group="${groupKey}"]`);
+        if (!groupEl) return '未選擇';
+        const selectedBtns = Array.from(groupEl.querySelectorAll('.opt-btn.selected'));
+        if (selectedBtns.length === 0) return '未選擇';
+        return selectedBtns.map((btn) => {
+          let txt = (btn.dataset.val || '').trim();
+          if (btn.dataset.other === 'true') {
+            const otherVal = (btn.parentElement.querySelector('.other-input')?.value || '').trim();
+            if (otherVal) txt += `（${otherVal}）`;
+          }
+          return txt;
+        }).join('、');
+      }
+
+      function captureFormState() {
+        const groups = {};
+        allGroupKeys.forEach((gk) => {
+          const el = document.querySelector(`[data-group="${gk}"]`);
+          if (!el) return;
+          const items = Array.from(el.querySelectorAll('.opt-btn.selected')).map((btn) => ({
+            val: btn.dataset.val,
+            otherText: btn.dataset.other === 'true' ? (btn.parentElement.querySelector('.other-input')?.value || '') : ''
+          }));
+          groups[gk] = items;
+        });
+        return {
+          crmId: (crmIdInput?.value || '').trim(),
+          origSerial: (origSerialInput?.value || '').trim(),
+          supervisor: (document.getElementById('supervisor')?.value || '').trim(),
+          engineer: (document.getElementById('engineer')?.value || '').trim(),
+          otherRemarks: (document.getElementById('otherRemarks')?.value || '').trim(),
+          groups
+        };
+      }
+
+      function applyFormState(state) {
+        if (!state) return;
+        crmIdInput.value = state.crmId || '';
+        origSerialInput.value = state.origSerial || '';
+        document.getElementById('supervisor').value = state.supervisor || '';
+        document.getElementById('engineer').value = state.engineer || '';
+        document.getElementById('otherRemarks').value = state.otherRemarks || '';
+
+        document.querySelectorAll('.opt-btn').forEach((b) => setOptionState(b, false));
+        const groups = state.groups || {};
+        Object.keys(groups).forEach((gk) => {
+          const el = document.querySelector(`[data-group="${gk}"]`);
+          if (!el) return;
+          (groups[gk] || []).forEach((item) => {
+            const btn = Array.from(el.querySelectorAll('.opt-btn')).find((b) => b.dataset.val === item.val);
+            if (btn) {
+              setOptionState(btn, true);
+              if (btn.dataset.other === 'true' && item.otherText) {
+                const inp = btn.parentElement.querySelector('.other-input');
+                if (inp) inp.value = item.otherText;
+              }
+            }
+          });
+        });
+        updateCodeSummary();
+      }
+
+      function getMissingItems() {
+        const missingBasic = [];
+        if (!(crmIdInput?.value || '').trim()) missingBasic.push('CRM 機號');
+        if (!(origSerialInput?.value || '').trim()) missingBasic.push('原廠序號');
+        const missingFields = codeFields.filter((f) => !getSelectedCode(f.key)).map((f) => f.label);
+        const missingPhotos = requiredPhotoSlots.filter((s) => !slotPhotos[s.key]).map((s) => s.label);
+        return { missingBasic, missingFields, missingPhotos };
+      }
+
+      function updateCodeSummary() {
+        let completed = 0;
+        const codes = [];
+        codeGrid15.innerHTML = '';
+
+        codeFields.forEach((field) => {
+          const ch = getSelectedCode(field.key);
+          if (ch) { completed += 1; codes.push(ch); } else { codes.push('_'); }
+          const cell = document.createElement('div');
+          cell.className = 'code-cell' + (ch ? ' filled' : '');
+          cell.innerHTML = `<div class="code-cell-head">${field.label}</div><div class="code-cell-val">${ch || '_'}</div>`;
+          codeGrid15.appendChild(cell);
+        });
+
+        codeReadout.textContent = codes.join(formatModes[currentFormatIdx].sep);
+        codeProgressBadge.textContent = `已完成 ${completed} / 15 項`;
+        codeProgressBadge.className = completed === 15
+          ? 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-400'
+          : 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800 border border-amber-300';
+      }
+
+      btnToggleFormat.addEventListener('click', () => {
+        currentFormatIdx = (currentFormatIdx + 1) % formatModes.length;
+        btnToggleFormat.textContent = formatModes[currentFormatIdx].label;
+        updateCodeSummary();
+      });
+
+      btnCopyCode.addEventListener('click', () => {
+        const ta = document.createElement('textarea');
+        ta.value = codeReadout.textContent || '';
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          copyBtnText.textContent = '已複製！';
+          setTimeout(() => { copyBtnText.textContent = '複製代碼'; }, 1500);
+        } finally {
+          document.body.removeChild(ta);
+        }
+      });
+
+      // 必拍 3 張照片（已改為 WIN授權貼紙+Pairing貼紙）
+      const requiredPhotoSlots = [
+        { key: 'win', label: 'WIN授權貼紙+Pairing貼紙', fileName: '1_WIN授權貼紙+Pairing貼紙.jpg' },
+        { key: 'pc', label: 'PC種類', fileName: '2_PC種類.jpg' },
+        { key: 'epp', label: 'EPP序號', fileName: '3_EPP序號.jpg' }
+      ];
+      const slotPhotos = { win: null, pc: null, epp: null };
+      const photoProgressBadge = document.getElementById('photoProgressBadge');
+
+      function compressImageDataUrl(dataUrl, maxWidth = 1280, quality = 0.78) {
+        return new Promise((resolve) => {
+          const img = new Image();
+          img.onload = () => {
+            let { width, height } = img;
+            if (width > maxWidth) { height = Math.round((height * maxWidth) / width); width = maxWidth; }
+            const canvas = document.createElement('canvas');
+            canvas.width = width; canvas.height = height;
+            canvas.getContext('2d').drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = () => resolve(dataUrl);
+          img.src = dataUrl;
+        });
+      }
+
+      function updatePhotoProgress() {
+        const count = requiredPhotoSlots.filter((s) => !!slotPhotos[s.key]).length;
+        photoProgressBadge.textContent = `已上傳 ${count} / 3 張`;
+        photoProgressBadge.className = count === 3
+          ? 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-400'
+          : 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800 border border-amber-300';
+      }
+
+      function setSlotPhoto(slotKey, dataUrl) {
+        slotPhotos[slotKey] = dataUrl;
+        const slotEl = document.querySelector(`.photo-slot[data-slot="${slotKey}"]`);
+        if (!slotEl) return;
+        const img = slotEl.querySelector('img');
+        const status = slotEl.querySelector('.slot-status');
+        const clearBtn = slotEl.querySelector('.slot-clear-btn');
+        if (dataUrl) {
+          img.src = dataUrl; slotEl.classList.add('filled'); status.textContent = '已上傳 ✓'; clearBtn.classList.remove('hidden');
+        } else {
+          img.removeAttribute('src'); slotEl.classList.remove('filled'); status.textContent = '待上傳'; clearBtn.classList.add('hidden');
+        }
+        updatePhotoProgress();
+      }
+
+      document.querySelectorAll('.photo-slot').forEach((slotEl) => {
+        const slotKey = slotEl.dataset.slot;
+        const fileInput = slotEl.querySelector('.slot-file-input');
+        slotEl.querySelector('.slot-retake-btn').addEventListener('click', () => fileInput.click());
+        slotEl.querySelector('.slot-clear-btn').addEventListener('click', () => { fileInput.value = ''; setSlotPhoto(slotKey, null); });
+        fileInput.addEventListener('change', (e) => {
+          const file = (e.target.files || [])[0];
+          if (!file || !file.type.startsWith('image/')) return;
+          const reader = new FileReader();
+          reader.onload = async (ev) => { setSlotPhoto(slotKey, await compressImageDataUrl(ev.target.result)); };
+          reader.readAsDataURL(file);
+          fileInput.value = '';
+        });
+      });
+
+      updateCodeSummary();
+
+      // 電子簽名板（支援工程師與主管）
+      const signatureModal = document.getElementById('signatureModal');
+      const sigModalTitle = document.getElementById('sigModalTitle');
+      const sigModalDesc = document.getElementById('sigModalDesc');
+      const sigCanvas = document.getElementById('signatureCanvas');
+      const sigCtx = sigCanvas.getContext('2d');
+      let isDrawing = false;
+      let hasStroke = false;
+
+      function resizeSigCanvas() {
+        const rect = sigCanvas.getBoundingClientRect();
+        const ratio = window.devicePixelRatio || 1;
+        sigCanvas.width = Math.max(1, Math.floor(rect.width * ratio));
+        sigCanvas.height = Math.max(1, Math.floor(rect.height * ratio));
+        sigCtx.setTransform(ratio, 0, 0, ratio, 0, 0);
+        sigCtx.strokeStyle = '#0f172a';
+        sigCtx.lineWidth = 2.6;
+        sigCtx.lineCap = 'round';
+        sigCtx.lineJoin = 'round';
+      }
+
+      function clearSigCanvas() { sigCtx.clearRect(0, 0, sigCanvas.width, sigCanvas.height); hasStroke = false; }
+      function getCanvasPoint(e) {
+        const rect = sigCanvas.getBoundingClientRect();
+        const x = (e.touches ? e.touches[0].clientX : e.clientX) - rect.left;
+        const y = (e.touches ? e.touches[0].clientY : e.clientY) - rect.top;
+        return { x, y };
+      }
+      function startDraw(e) { if (e.cancelable) e.preventDefault(); isDrawing = true; hasStroke = true; const p = getCanvasPoint(e); sigCtx.beginPath(); sigCtx.moveTo(p.x, p.y); }
+      function moveDraw(e) { if (!isDrawing) return; if (e.cancelable) e.preventDefault(); const p = getCanvasPoint(e); sigCtx.lineTo(p.x, p.y); sigCtx.stroke(); }
+      function endDraw() { isDrawing = false; }
+
+      sigCanvas.addEventListener('mousedown', startDraw);
+      sigCanvas.addEventListener('mousemove', moveDraw);
+      window.addEventListener('mouseup', endDraw);
+      sigCanvas.addEventListener('touchstart', startDraw, { passive: false });
+      sigCanvas.addEventListener('touchmove', moveDraw, { passive: false });
+      window.addEventListener('touchend', endDraw);
+
+      function openSignatureModal(target) {
+        activeSigTarget = target;
+        if (target === 'supervisor') {
+          sigModalTitle.textContent = '單位主管核准簽名';
+          sigModalDesc.textContent = '請簽名確認已核對表單與附件照片，確認後將立即產生最終版 PDF 並寄出。';
+          document.getElementById('btnSigConfirm').textContent = '核准簽名並產生最終 PDF';
+        } else {
+          sigModalTitle.textContent = '工程師電子簽名';
+          sigModalDesc.textContent = '請在下方空白區域簽名；確認後將產生初版 PDF 並寄送審核連結給主管。';
+          document.getElementById('btnSigConfirm').textContent = '確認簽名並送審';
+        }
+        signatureModal.classList.add('open');
+        resizeSigCanvas();
+        clearSigCanvas();
+      }
+
+      function applySignaturePreview(target, dataUrl) {
+        if (target === 'supervisor') {
+          supervisorSignatureDataUrl = dataUrl;
+          const box = document.getElementById('supSigPreviewBox');
+          const img = document.getElementById('supSigPreviewImg');
+          if (dataUrl) { img.src = dataUrl; box.classList.add('has-sig'); } else { img.removeAttribute('src'); box.classList.remove('has-sig'); }
+        } else {
+          engineerSignatureDataUrl = dataUrl;
+          const box = document.getElementById('sigPreviewBox');
+          const img = document.getElementById('sigPreviewImg');
+          if (dataUrl) { img.src = dataUrl; box.classList.add('has-sig'); } else { img.removeAttribute('src'); box.classList.remove('has-sig'); }
+        }
+      }
+
+      document.getElementById('btnOpenSig').addEventListener('click', () => openSignatureModal('engineer'));
+      document.getElementById('sigPreviewBox').addEventListener('click', () => openSignatureModal('engineer'));
+      document.getElementById('btnOpenSupSig').addEventListener('click', () => openSignatureModal('supervisor'));
+      document.getElementById('supSigPreviewBox').addEventListener('click', () => openSignatureModal('supervisor'));
+      document.getElementById('btnSigClear').addEventListener('click', clearSigCanvas);
+      document.getElementById('btnSigCancel').addEventListener('click', () => signatureModal.classList.remove('open'));
+
+      document.getElementById('btnSigConfirm').addEventListener('click', () => {
+        if (!hasStroke) {
+          showModalMessage('尚未簽名', '請先在白色框內手寫簽名後再按確認。', 'error');
+          return;
+        }
+        applySignaturePreview(activeSigTarget, sigCanvas.toDataURL('image/png'));
+        signatureModal.classList.remove('open');
+
+        if ((activeSigTarget === 'supervisor' && isSupervisorMode) || (activeSigTarget === 'engineer' && !isSupervisorMode)) {
+          sendCensusEmail();
+        }
+      });
+
+      // 提示視窗
+      const alertModal = document.getElementById('alertModal');
+      document.getElementById('alertModalClose').addEventListener('click', () => alertModal.classList.remove('open'));
+      function showModalMessage(title, htmlText, type = 'info') {
+        const t = document.getElementById('alertModalTitle');
+        t.textContent = title;
+        t.className = type === 'success' ? 'text-base font-extrabold text-emerald-600 mb-2' : type === 'error' ? 'text-base font-extrabold text-red-600 mb-2' : 'text-base font-extrabold text-slate-900 mb-2';
+        document.getElementById('alertModalBody').innerHTML = htmlText;
+        alertModal.classList.add('open');
+      }
+
+      function showValidationAlert(missingBasic, missingFields, missingPhotos) {
+        const parts = [];
+        if (missingBasic.length > 0) parts.push(`<p><strong>未填寫的基本資料：</strong><br>${missingBasic.join('、')}</p>`);
+        if (missingFields.length > 0) parts.push(`<p><strong>未填寫的代碼欄位（${missingFields.length} 項）：</strong><br>${missingFields.join('、')}</p>`);
+        if (missingPhotos.length > 0) parts.push(`<p><strong>尚未上傳的照片（${missingPhotos.length} 張）：</strong><br>${missingPhotos.join('、')}</p>`);
+        showModalMessage('尚有未完成項目', parts.join(''), 'error');
+      }
+
+      function dataUrlToAttachment(dataUrl, name, mimeType) {
+        const parts = (dataUrl || '').split(',');
+        if (parts.length < 2) return null;
+        return { name, mimeType, base64: parts[1] };
+      }
+
+      // 送出表單（工程師初版送審 或 主管核准最終版）
+      async function sendCensusEmail() {
+        if (isSendingMail) return;
+        const { missingBasic, missingFields, missingPhotos } = getMissingItems();
+        if (missingBasic.length > 0 || missingFields.length > 0 || missingPhotos.length > 0) {
+          showValidationAlert(missingBasic, missingFields, missingPhotos);
+          return;
+        }
+        if (isSupervisorMode && !supervisorSignatureDataUrl) {
+          openSignatureModal('supervisor');
+          return;
+        }
+        if (!isSupervisorMode && !engineerSignatureDataUrl) {
+          openSignatureModal('engineer');
+          return;
+        }
+
+        const crmId = (crmIdInput?.value || '').trim();
+        const origSerial = (origSerialInput?.value || '').trim();
+        const engineer = (document.getElementById('engineer')?.value || '').trim() || '未填寫';
+        const supervisor = (document.getElementById('supervisor')?.value || '').trim() || '未填寫';
+        const otherRemarks = (document.getElementById('otherRemarks')?.value || '').trim() || '無';
+        const code15 = codeFields.map((f) => getSelectedCode(f.key)).join('');
+        const nowStr = new Date().toLocaleString('zh-TW', { hour12: false });
+
+        const lines = [
+          '三商電腦金融 ATM 類設備普查單 (115/08/10 - AI再製版_2)',
+          `填報時間：${nowStr}`,
+          `CRM 機號：${crmId}`,
+          `原廠序號：${origSerial}`,
+          `單位主管：${supervisor}`,
+          `工程師：${engineer}`,
+          `系統輸入結果（15 項代碼）：${code15}`,
+          '',
+          '【各項明細】',
+          `License 貼紙：${getSelectedDetailText('license')}`,
+          ...codeFields.map((f) => `${f.label}：${getSelectedDetailText(f.key)}`),
+          '',
+          '【備註事項】',
+          `通訊：${getSelectedDetailText('comm')}`,
+          `R/P：${getSelectedDetailText('rp')}`,
+          `其他：${getSelectedDetailText('otherNote')}`,
+          `補充說明：${otherRemarks}`
+        ];
+
+        const attachments = [];
+        requiredPhotoSlots.forEach((slot) => {
+          const att = dataUrlToAttachment(slotPhotos[slot.key], slot.fileName, 'image/jpeg');
+          if (att) attachments.push(att);
+        });
+        if (engineerSignatureDataUrl) {
+          const engAtt = dataUrlToAttachment(engineerSignatureDataUrl, '4_工程師簽名.png', 'image/png');
+          if (engAtt) attachments.push(engAtt);
+        }
+        if (supervisorSignatureDataUrl) {
+          const supAtt = dataUrlToAttachment(supervisorSignatureDataUrl, '5_主管簽名.png', 'image/png');
+          if (supAtt) attachments.push(supAtt);
+        }
+
+        const payload = {
+          mode: isSupervisorMode ? 'supervisor_approve' : 'engineer_submit',
+          recordId: reviewRecordId || '',
+          frontendUrl: window.location.origin + window.location.pathname,
+          to: DEFAULT_TARGET_EMAIL,
+          crmId,
+          subject: isSupervisorMode
+            ? `【已核准最終版】ATM普查單_${crmId}_${engineer}_${code15}`
+            : `【待審核初版】ATM普查單_${crmId}_${engineer}_${code15}`,
+          body: lines.join('\n'),
+          formState: captureFormState(),
+          attachments
+        };
+
+        isSendingMail = true;
+        showModalMessage(
+          isSupervisorMode ? '正在核准並產生最終 PDF...' : '正在產生初版 PDF 並送審...',
+          `<p>系統正在處理 <strong>${crmId}</strong> 的資料，請稍候...</p>`,
+          'info'
+        );
+
+        try {
+          const res = await fetch(GAS_WEB_APP_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
+          });
+          const result = await res.json();
+          if (result && result.ok) {
+            showModalMessage(
+              isSupervisorMode ? '已核准並寄出最終版 PDF！' : '初版已送出，等待主管審核！',
+              `<p>檔案 <strong>${result.fileName}</strong> 已成功產生並寄送，同時已同步記錄至 Google 試算表與雲端硬碟。</p>`,
+              'success'
+            );
+          } else {
+            throw new Error(result?.error || '後端回傳錯誤');
+          }
+        } catch (err) {
+          showModalMessage('送出失敗', `<p>發生錯誤：${err.message}</p>`, 'error');
+        } finally {
+          isSendingMail = false;
+        }
+      }
+
+      document.getElementById('btnSendMail').addEventListener('click', sendCensusEmail);
+
+      // 清除重填
+      const confirmModal = document.getElementById('confirmModal');
+      document.getElementById('btnReset').addEventListener('click', () => confirmModal.classList.add('open'));
+      document.getElementById('modalCancel').addEventListener('click', () => confirmModal.classList.remove('open'));
+      document.getElementById('modalConfirm').addEventListener('click', () => {
+        document.querySelectorAll('input[type="text"]').forEach((i) => { i.value = ''; });
+        document.querySelectorAll('.opt-btn').forEach((b) => setOptionState(b, false));
+        requiredPhotoSlots.forEach((s) => setSlotPhoto(s.key, null));
+        applySignaturePreview('engineer', null);
+        applySignaturePreview('supervisor', null);
+        updateCodeSummary();
+        confirmModal.classList.remove('open');
+      });
+
+      // 本機列印 / 另存 PDF
+      document.getElementById('btnExportPdf').addEventListener('click', () => {
+        const { missingBasic, missingFields, missingPhotos } = getMissingItems();
+        if (missingBasic.length > 0 || missingFields.length > 0 || missingPhotos.length > 0) {
+          showValidationAlert(missingBasic, missingFields, missingPhotos);
+          return;
+        }
+        const crmId = (crmIdInput?.value || '').trim();
+        document.title = crmId.replace(/[\\/:*?"<>|]/g, '_') || defaultTitle;
+        window.print();
+        setTimeout(() => { document.title = defaultTitle; }, 1000);
+      });
+
+      // 若網址帶有 ?id=xxxx，自動進入主管審核模式並載回資料
+      async function loadRecordForSupervisor(id) {
+        document.getElementById('modeBadge').classList.remove('hidden');
+        document.getElementById('supervisorBanner').classList.remove('hidden');
+        document.getElementById('bannerRecordId').textContent = id;
+        document.getElementById('btnSendMailText').textContent = '核准並產生最終 PDF';
+        document.getElementById('headerHint').textContent = '※ 主管審核模式：確認或修改內容後，點擊「主管簽名」即可產生最終版 PDF。';
+
+        showModalMessage('正在載入待審核單據...', `<p>正在從雲端讀取單號 <strong>${id}</strong> 的完整資料與照片...</p>`, 'info');
+        try {
+          const res = await fetch(`${GAS_WEB_APP_URL}?action=get&id=${encodeURIComponent(id)}`);
+          const result = await res.json();
+          if (!result || !result.ok || !result.record) {
+            throw new Error(result?.error || '無法讀取單據');
+          }
+          const rec = result.record;
+          applyFormState(rec.formState);
+
+          (rec.attachments || []).forEach((att) => {
+            if (!att || !att.base64) return;
+            const dataUrl = `data:${att.mimeType || 'image/jpeg'};base64,${att.base64}`;
+            const nm = att.name || '';
+            if (nm.indexOf('主管簽名') !== -1) {
+              applySignaturePreview('supervisor', dataUrl);
+            } else if (nm.indexOf('簽名') !== -1) {
+              applySignaturePreview('engineer', dataUrl);
+            } else if (nm.indexOf('WIN') !== -1 || nm.startsWith('1_')) {
+              setSlotPhoto('win', dataUrl);
+            } else if (nm.indexOf('PC') !== -1 || nm.startsWith('2_')) {
+              setSlotPhoto('pc', dataUrl);
+            } else if (nm.indexOf('EPP') !== -1 || nm.startsWith('3_')) {
+              setSlotPhoto('epp', dataUrl);
+            }
+          });
+          alertModal.classList.remove('open');
+        } catch (err) {
+          showModalMessage('載入失敗', `<p>${err.message}</p>`, 'error');
+        }
+      }
+
+      if (reviewRecordId) {
+        loadRecordForSupervisor(reviewRecordId);
+      }
+    })();
+  </script>
+</body>
+</html>
